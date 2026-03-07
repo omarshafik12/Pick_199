@@ -5,12 +5,9 @@
 #include <stdio.h>
 #include <stdint.h>
 
-//To alloc memory pool
-static NFL_Player* msg_pool = NULL;
-static size_t current_index = 0;
-
 //Will fill out when data is decided upon and gathered
 typedef struct{
+    char player_name[64];
     uint8_t usage_ppa;
     bool is_used;
 } NFL_Player;

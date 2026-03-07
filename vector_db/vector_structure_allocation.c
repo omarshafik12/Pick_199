@@ -6,10 +6,11 @@
 
 // Contingent on knowing how many players beforehand to know size of pool
 #define Player_Data_POINTS 30000 //Place holder value
-static NFL_Player msg_pool[Player_Data_POINTS];
+static NFL_Player* msg_pool = NULL;
+static size_t current_index = 0;
 
 bool init_database_pool(){
-    msg_pool = (NFL_Player*)malloc(Player_Data_POINTS * sizeof(NFL_Player) * Player_Data_POINTS);
+    msg_pool = (NFL_Player*)malloc(Player_Data_POINTS * sizeof(NFL_Player));
 
     //If 30000 * NFL Player Struct size unavailiable then return false
     if(msg_pool == NULL){
