@@ -6,8 +6,21 @@
 #include <stdint.h>
 
 //Will fill out when data is decided upon and gathered
+typedef enum { Pos_QB, Pos_WR, Pos_RB, Pos_TE, Pos_K, Pos_EDGE} Player_Position;
 typedef struct{
     char player_name[64];
+
+    //Combine stats since it is universal
+    float combine_vector[5]; //Will update once data is reviewed
+
+    //Union for better memory utilization
+    union{
+        struct { float epa; float cpoe; } qb_stats;
+        struct { float yprr; float drop_rate; } wr_stats;
+        struct { float yprr; float drop_rate; } rb_stats;
+        struct { float prwr; int pressures; } edge_stats;
+    } position_data;
+    
     uint8_t usage_ppa;
     bool is_used;
 } NFL_Player;
